@@ -450,6 +450,7 @@ function songCard(e) {
     s.append(a);
   }
   openCard("", [s]);
+  fitPaper(s);
 }
 
 function photoCard(e) {

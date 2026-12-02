@@ -370,8 +370,8 @@ dialog::backdrop { background: rgba(5, 6, 16, 0.78); }
   cursor: pointer;
 }
 
-.sleeve { padding: 18px; background: #e7d6b4; transform: rotate(1deg); box-shadow: 2px 5px 0 rgba(0, 0, 0, 0.4); font-family: var(--hand); font-size: 1.5rem; line-height: 1.15; }
-.sleeve .art { aspect-ratio: 1; margin-bottom: 14px; padding: 18px; background: var(--cran); display: grid; align-content: end; color: var(--cream); }
+.sleeve { max-height: 84dvh; overflow: auto; padding: 18px; background: #e7d6b4; transform: rotate(1deg); box-shadow: 2px 5px 0 rgba(0, 0, 0, 0.4); font-family: var(--hand); font-size: 1.5rem; line-height: 1.15; }
+.sleeve .art { aspect-ratio: 16 / 9; margin-bottom: 14px; padding: 18px; background: var(--cran); display: grid; align-content: end; color: var(--cream); }
 .sleeve .art b { font-family: var(--body); font-weight: 400; font-size: 1.7rem; line-height: 1.05; }
 .sleeve .art span { font-size: 1.4rem; }
 
