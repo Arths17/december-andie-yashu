@@ -420,7 +420,20 @@ function textCard(e) {
     lines.forEach(function (t) { p.append(el("p", "", t)); });
     if (sig) p.append(sig);
   }
+  // small stamp so every letter says which day it is
+  p.append(el("span", "daystamp", "day " + e.day + " of 25"));
   openCard("", [p]);
+  fitPaper(p);
+}
+
+// shrink the text until the whole letter fits, so she doesn't have to scroll on a phone.
+// (the not-yet-typed text already takes up its space, so this works while it's typing too)
+function fitPaper(p) {
+  var size = parseFloat(getComputedStyle(p).fontSize);
+  while (p.scrollHeight > p.clientHeight + 1 && size > 15) {
+    size -= 0.5;
+    p.style.fontSize = size + "px";
+  }
 }
 
 function songCard(e) {

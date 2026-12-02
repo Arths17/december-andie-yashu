@@ -269,7 +269,7 @@ button { font: inherit; color: inherit; }
 
 /* cards */
 dialog {
-  width: min(92vw, 380px);
+  width: min(94vw, 390px);
   max-height: 88dvh;
   max-height: 88vh;
   padding: 0;
@@ -298,23 +298,60 @@ dialog::backdrop { background: rgba(5, 6, 16, 0.78); }
 
 .paper {
   position: relative;
-  padding: 26px 22px 24px 46px;
+  padding: 20px 18px 24px 20px;
   background:
-    linear-gradient(90deg, transparent 34px, rgba(168, 40, 62, 0.45) 34px 36px, transparent 36px),
-    repeating-linear-gradient(transparent 0 29px, rgba(60, 90, 140, 0.22) 29px 30px),
-    var(--cream);
+    radial-gradient(ellipse at 20% 10%, rgba(255, 240, 200, 0.35), transparent 60%),
+    #d3ad75;
+  color: #2a1a12;
   font-family: var(--hand);
-  font-size: 1.5rem;
-  line-height: 30px;
-  transform: rotate(-0.8deg);
-  box-shadow: 2px 5px 0 rgba(0, 0, 0, 0.4);
-  max-height: 80dvh;
+  font-size: min(1.5rem, 3.5dvh);
+  line-height: 1.12;
+  transform: rotate(-0.7deg);
+  box-shadow: 2px 5px 0 rgba(0, 0, 0, 0.45);
+  max-height: 84dvh;
   overflow: auto;
+  /* edges a little uneven, like it was cut with scissors */
+  clip-path: polygon(0 1%, 6% 0, 14% 1.2%, 25% 0.2%, 38% 1%, 52% 0, 66% 1.1%, 80% 0.2%, 93% 1%, 100% 0.2%, 99.6% 30%, 100% 62%, 99.4% 100%, 88% 99.2%, 70% 100%, 52% 99.3%, 33% 100%, 15% 99.4%, 0.4% 100%, 0 70%, 0.5% 38%);
 }
-.paper h2 { margin: 0 0 6px; font-size: 2.2rem; line-height: 36px; color: var(--cran); }
-.paper p { margin: 0 0 30px; }
+/* stitching, not a ruled line anywhere */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed rgba(70, 40, 18, 0.5);
+  border-radius: 3px 7px 4px 8px;
+  pointer-events: none;
+}
+/* little pine sprig, top right */
+.paper::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M6 46 Q24 32 46 8' fill='none' stroke='%231f4d3a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M14 40 L6 36 M14 40 L16 31 M22 33 L13 30 M22 33 L25 24 M30 25 L22 21 M30 25 L35 17 M38 17 L31 13 M38 17 L43 10' stroke='%232f6b4a' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='9' cy='45' r='2.4' fill='%23a8283e'/%3E%3Ccircle cx='15' cy='43' r='2' fill='%23a8283e'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.paper h2 { margin: 0 0 8px; max-width: 78%; font-size: 1.45em; line-height: 1; color: #8a2433; transform: rotate(-1.2deg); }
+.paper p { margin: 0 0 0.55em; }
 .paper .todo { color: transparent; }
-.paper .sig { font-size: 2.2rem; font-weight: 700; color: var(--cran); }
+.paper .sig { margin-top: 0.4em; font-size: 1.35em; font-weight: 700; color: #8a2433; }
+.paper .daystamp {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 3px 10px 2px;
+  border: 2px double #8a2433;
+  border-radius: 3px 6px 4px 7px;
+  color: #8a2433;
+  font-family: var(--body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+  opacity: 0.85;
+}
 
 .btn {
   display: inline-block;

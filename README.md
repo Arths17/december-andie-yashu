@@ -17,6 +17,8 @@ types: text, song, photo, coupon, dothis, wrapped, audio, finale (day 25 only).
 
 day 1 is the "open me first" letter. the wrapped slides i had planned for day 1 are saved in `later/` (git-ignored) if i want them for another day.
 
+letters shrink their text to fit the card so she doesn't have to scroll on a phone. a really long one (day 25) bottoms out at a small size and then scrolls.
+
 songs end up on the record player, coupons in the stockings, dothis and voice notes on the phone, once she opens that day.
 
 the picture: `tile` (0-23) is which piece a day shows. leave it off and it uses `TILE_ORDER` in `config.js`. that order puts the faces last, so if the photo changes, look at it and redo the array.
