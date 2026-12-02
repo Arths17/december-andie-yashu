@@ -20,5 +20,13 @@ var DAYS = [
       "that's day 1. go put a song on and leave this open for a bit.",
       "then text me what you picked."
     ]
+  },
+  {
+    day: 2,
+    type: "song",
+    title: "housewife",
+    artist: "", // EDIT: artist
+    media: null, // EDIT: link (spotify / youtube)
+    body: "you picked this one. it's on the record player now. i've been playing it all day."
   }
 ];
