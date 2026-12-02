@@ -229,27 +229,36 @@ function layoutPile() {
   var bottom = (parseFloat(getComputedStyle(probe).paddingBottom) || 0) + 22;
   probe.remove();
 
-  // first rows are short so it looks like the pile grows out from under the tree.
-  // on a narrow phone every row is full so 25 still fit
+  // present 1 is the big one right at the base of the tree. the rest grow out below it.
+  // first rows are short, and on a narrow phone every row is full so 25 still fit
+  var big = cell * 1.5;
   var rows = [];
-  var left = n;
+  var left = n - 1;
   for (var r = 0; left > 0; r++) {
     var cap = cols >= 7 ? Math.min(cols, 3 + 2 * r) : cols;
     rows.push(Math.min(cap, left));
     left -= rows[r];
   }
 
-  // row 0 sits right under the tree (tree base is about 71% down). too many rows? push it all up
-  var y0 = Math.min(H * 0.72 + cell / 2, H - bottom - cell / 2 - (rows.length - 1) * cell);
+  // tree base is about 71% down. too many rows? push it all up
+  var top = Math.min(H * 0.7, H - bottom - big - rows.length * cell);
   var treeX = W * 0.27;
 
-  var day = 0;
+  pile.append(makePresent(1, n, treeX - big / 2, top, big, 0));
+  if (!isOpened(1)) {
+    var label = el("span", "openme", "open me");
+    label.style.left = (treeX + big / 2 + 6) + "px";
+    label.style.top = (top + big * 0.1) + "px";
+    pile.append(label);
+  }
+
+  var day = 1;
   rows.forEach(function (count, row) {
     var rowW = count * cell;
     var left0 = Math.min(Math.max(treeX - rowW / 2, margin), W - margin - rowW);
     for (var c = 0; c < count; c++) {
       day++;
-      pile.append(makePresent(day, n, left0 + c * cell, y0 + row * cell - cell / 2, cell, row));
+      pile.append(makePresent(day, n, left0 + c * cell, top + big + row * cell, cell, row + 1));
     }
   });
 }

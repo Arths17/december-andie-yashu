@@ -51,7 +51,7 @@
         <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="treeGlow" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#ffd27a" stop-opacity=".42"/>
+        <stop offset="0" stop-color="#ffd27a" stop-opacity=".62"/>
         <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="fireGlow2" cx=".5" cy=".5" r=".5">
@@ -289,10 +289,11 @@
     <!-- tree -->
     <g filter="url(#rough)">
       <path d="M97 556 L113 556 L114 596 L96 596 Z" fill="#3b2518"/>
-      <path d="M106 296 L76 384 Q106 394 134 384 Z" fill="#1f4d3a" stroke="#0f2a1f" stroke-width="1.6"/>
-      <path d="M105 346 L60 464 Q106 476 150 464 Z" fill="#1b4433" stroke="#0f2a1f" stroke-width="1.6"/>
-      <path d="M105 414 L36 566 Q104 582 174 566 Z" fill="#1f4d3a" stroke="#0f2a1f" stroke-width="1.6"/>
-      <path d="M92 380 Q106 388 120 380 M80 458 Q106 470 130 458 M62 556 Q104 570 148 556" stroke="#12301f" stroke-width="3" fill="none"/>
+      <path d="M106 296 L76 384 Q106 394 134 384 Z" fill="#26904c" stroke="#0e3a20" stroke-width="1.6"/>
+      <path d="M105 346 L60 464 Q106 476 150 464 Z" fill="#1f7d42" stroke="#0e3a20" stroke-width="1.6"/>
+      <path d="M105 414 L36 566 Q104 582 174 566 Z" fill="#26904c" stroke="#0e3a20" stroke-width="1.6"/>
+      <path d="M92 380 Q106 388 120 380 M80 458 Q106 470 130 458 M62 556 Q104 570 148 556" stroke="#0e3a20" stroke-width="3" fill="none"/>
+      <path d="M90 376 Q106 384 122 376 M74 452 Q106 464 136 452 M56 550 Q104 564 154 550" stroke="#5fd685" stroke-width="2" fill="none" opacity=".65"/>
       <path d="M62 592 Q106 580 150 592 Q106 606 62 592 Z" fill="#8a2433"/>
       <path d="M106 280 L110 292 L123 293 L113 301 L117 314 L106 306 L95 314 L99 301 L89 293 L102 292 Z" fill="#ffd27a"/>
       <path d="M84 372 Q100 386 124 366 M72 446 Q96 462 112 440 Q128 458 140 440 M52 540 Q80 556 104 530 Q130 552 158 534" stroke="#2a1a12" stroke-width="1.3" fill="none"/>
@@ -301,7 +302,25 @@
     </g>
     <!-- bulbs on their own so the wobble filter isn't redone every twinkle -->
     <g class="bulbs">
-      <g class="b"><circle cx="90" cy="379" r="10.2" fill="url(#hGold)"/><circle cx="90" cy="379" r="3" fill="#ffd27a"/></g>
+      <g class="b"><circle cx="90" cy="379" r="19.2" fill="url(#hGold)"/><circle cx="90" cy="379" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="118" cy="372" r="19.2" fill="url(#hRed)"/><circle cx="118" cy="372" r="3.7" fill="#ff8a6a"/></g>
+      <g class="b"><circle cx="100" cy="340" r="19.2" fill="url(#hCream)"/><circle cx="100" cy="340" r="3.7" fill="#fff6e0"/></g>
+      <g class="b"><circle cx="80" cy="455" r="19.2" fill="url(#hCream)"/><circle cx="80" cy="455" r="3.7" fill="#fff6e0"/></g>
+      <g class="b"><circle cx="104" cy="458" r="19.2" fill="url(#hGold)"/><circle cx="104" cy="458" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="134" cy="446" r="19.2" fill="url(#hRed)"/><circle cx="134" cy="446" r="3.7" fill="#ff8a6a"/></g>
+      <g class="b"><circle cx="70" cy="430" r="19.2" fill="url(#hGold)"/><circle cx="70" cy="430" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="56" cy="545" r="19.2" fill="url(#hGold)"/><circle cx="56" cy="545" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="84" cy="545" r="19.2" fill="url(#hCream)"/><circle cx="84" cy="545" r="3.7" fill="#fff6e0"/></g>
+      <g class="b"><circle cx="116" cy="540" r="19.2" fill="url(#hRed)"/><circle cx="116" cy="540" r="3.7" fill="#ff8a6a"/></g>
+      <g class="b"><circle cx="152" cy="538" r="19.2" fill="url(#hGold)"/><circle cx="152" cy="538" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="70" cy="520" r="19.2" fill="url(#hRed)"/><circle cx="70" cy="520" r="3.7" fill="#ff8a6a"/></g>
+      <g class="b"><circle cx="132" cy="520" r="19.2" fill="url(#hCream)"/><circle cx="132" cy="520" r="3.7" fill="#fff6e0"/></g>
+      <g class="b"><circle cx="100" cy="500" r="19.2" fill="url(#hGold)"/><circle cx="100" cy="500" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="112" cy="402" r="19.2" fill="url(#hGold)"/><circle cx="112" cy="402" r="3.7" fill="#ffe08a"/></g>
+      <g class="b"><circle cx="92" cy="420" r="19.2" fill="url(#hRed)"/><circle cx="92" cy="420" r="3.7" fill="#ff8a6a"/></g>
+      <g class="b"><circle cx="98" cy="360" r="19.2" fill="url(#hRed)"/><circle cx="98" cy="360" r="3.7" fill="#ff8a6a"/></g>
+      <g class="b"><circle cx="124" cy="480" r="19.2" fill="url(#hGold)"/><circle cx="124" cy="480" r="3.7" fill="#ffe08a"/></g>
+    </g>
       <g class="b"><circle cx="118" cy="372" r="10.2" fill="url(#hRed)"/><circle cx="118" cy="372" r="3" fill="#ff7a5a"/></g>
       <g class="b"><circle cx="100" cy="340" r="10.2" fill="url(#hCream)"/><circle cx="100" cy="340" r="3" fill="#f5e9d3"/></g>
       <g class="b"><circle cx="80" cy="455" r="10.2" fill="url(#hCream)"/><circle cx="80" cy="455" r="3" fill="#f5e9d3"/></g>
@@ -350,7 +369,7 @@
       <ellipse class="fireglow" cx="280" cy="650" rx="230" ry="80" fill="url(#fireGlow2)"/>
       <ellipse cx="250" cy="338" rx="150" ry="30" fill="url(#fireGlow2)" opacity=".8"/>
       <ellipse cx="170" cy="480" rx="64" ry="170" fill="url(#fireGlow2)" opacity=".55"/>
-      <ellipse cx="105" cy="470" rx="140" ry="210" fill="url(#treeGlow)"/>
+      <ellipse cx="105" cy="460" rx="150" ry="220" fill="url(#treeGlow)"/>
     </g>
   </svg>
 

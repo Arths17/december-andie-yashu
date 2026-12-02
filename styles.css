@@ -484,3 +484,30 @@ dialog.wrapped { width: min(100vw, calc(100dvh * 390 / 844)); max-height: none; 
   mask-image: linear-gradient(to bottom, transparent, #000 30%);
   background: radial-gradient(ellipse at 72% 42%, #ffffff 0%, #e2cdb6 40%, #8c7566 100%);
 }
+
+/* handwritten label by present 1 until it's been opened */
+.openme {
+  position: absolute;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  transform: rotate(-7deg);
+  pointer-events: none;
+  z-index: 60;
+  white-space: nowrap;
+}
+.openme::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 12px;
+  width: 18px;
+  height: 10px;
+  border-bottom: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 0 0 12px;
+  transform: rotate(18deg);
+}
