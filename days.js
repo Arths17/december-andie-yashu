@@ -26,7 +26,7 @@ var DAYS = [
     type: "song",
     title: "housewife",
     artist: "tate mcrae",
-    media: null, // EDIT: link (spotify / youtube)
+    media: "https://www.youtube.com/watch?v=DPEodkHzH-s",
     body: "you picked this one. it's on the record player now. i've been playing it all day."
   }
 ];
