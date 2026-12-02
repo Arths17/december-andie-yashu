@@ -27,6 +27,11 @@ var DAYS = [
     title: "housewife",
     artist: "tate mcrae",
     media: "https://open.spotify.com/track/2sFepQNyl1WjpROruP8bJ0",
-    body: "you picked this one. it's on the record player now. i've been playing it all day."
+    body: [
+      "you picked this one. it's on the record player now. i've been playing it all day.",
+      "that's your present for today. a song, and a piece of the picture on the wall.",
+      "now i have a question. what's one thing you want to do together, anything at all? big or tiny, doesn't matter.",
+      "and tell me what you'd want to happen on the 25th. i'm asking for a reason."
+    ]
   }
 ];
