@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 56% 62%, transparent 22%, rgba(3, 2, 6, 0.55) 58%, rgba(3, 2, 6, 0.92) 100%);
+  background: radial-gradient(ellipse at 56% 62%, transparent 26%, rgba(3, 2, 6, 0.5) 62%, rgba(3, 2, 6, 0.82) 100%);
 }
 
 .fireflash {

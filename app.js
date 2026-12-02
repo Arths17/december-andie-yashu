@@ -242,7 +242,7 @@ function layoutPile() {
 
   // tree base is about 71% down. too many rows? push it all up
   var top = Math.min(H * 0.7, H - bottom - big - rows.length * cell);
-  var treeX = W * 0.27;
+  var treeX = W * 0.26;
 
   pile.append(makePresent(1, n, treeX - big / 2, top, big, 0));
   if (!isOpened(1)) {
