@@ -25,7 +25,7 @@ var DAYS = [
     day: 2,
     type: "song",
     title: "housewife",
-    artist: "", // EDIT: artist
+    artist: "tate mcrae",
     media: null, // EDIT: link (spotify / youtube)
     body: "you picked this one. it's on the record player now. i've been playing it all day."
   }
