@@ -387,6 +387,8 @@ function typeInto(box, lines, onDone) {
   function type() {
     var p = parts[line];
     ch++;
+    // long letters scroll. keep the line being typed on screen
+    if (ch === 1) p.done.scrollIntoView({ block: "nearest" });
     p.done.textContent = p.text.slice(0, ch);
     p.todo.textContent = p.text.slice(ch);
     var wait = 28;
@@ -409,13 +411,14 @@ function textCard(e) {
   var p = el("div", "paper");
   if (e.title) p.append(el("h2", "", e.title));
   var lines = paras(e.body);
-  var sig = el("p", "sig", CONFIG.MY_NAME);
+  // sig: false in days.js leaves the name off
+  var sig = e.sig === false ? null : el("p", "sig", CONFIG.MY_NAME);
   if (e.typing) {
-    sig.style.opacity = 0;
-    typeInto(p, lines, function () { p.append(sig); sig.style.opacity = 1; });
+    if (sig) sig.style.opacity = 0;
+    typeInto(p, lines, function () { if (sig) { p.append(sig); sig.style.opacity = 1; } });
   } else {
     lines.forEach(function (t) { p.append(el("p", "", t)); });
-    p.append(sig);
+    if (sig) p.append(sig);
   }
   openCard("", [p]);
 }

@@ -7,13 +7,15 @@ edit `days.js`, add an object for that day, push. only add a day on its own day,
 then bump the `?v=1` on `config.js`, `days.js` and `app.js` in `index.html` (v=2, v=3...) so she doesn't see a stale copy for ten minutes.
 
 types: text, song, photo, coupon, dothis, wrapped, audio, finale (day 25 only).
-- text: `body` is a string or an array of paragraphs. add `typing: true` for the typing effect
+- text: `body` is a string or an array of paragraphs. add `typing: true` for the typing effect, `sig: false` to leave my name off the bottom
 - song: `title`, `artist`, `media` = link, `body` = why
 - photo: `media` = `images/whatever.jpg`, `body` = caption
 - coupon: `title` is what it's good for
 - dothis: `body` is the prompt
 - audio: `media` = voice note, `.m4a` or `.mp3` only. iphone voice memos are fine, `.webm` / `.ogg` won't play on safari
 - finale: `body` is an array of paragraphs for the long letter. don't push this one before the 25th
+
+day 1 is the "open me first" letter. the wrapped slides i had planned for day 1 are saved in `later/` (git-ignored) if i want them for another day.
 
 songs end up on the record player, coupons in the stockings, dothis and voice notes on the phone, once she opens that day.
 

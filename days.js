@@ -6,18 +6,19 @@
 var DAYS = [
   {
     day: 1,
-    type: "wrapped",
-    title: "our 2026 wrapped",
+    type: "text",
+    title: "open me first",
+    typing: true,
+    sig: false, // no name at the bottom, the letter ends on its own
     media: null,
-    // each slide: kind "days" (computed), or top / big / bottom text
-    // EDIT all of these, they're just my first try
     body: [
-      { kind: "days" },
-      { top: "tate corner", big: "tate mcrae", bottom: "you know why. i think of you every time she comes on." },
-      { top: "inside joke of the year", big: "ms carnation", bottom: "my notes about you were titled that. it stuck." },
-      { top: "favorite memory", big: "library, no. 2", bottom: "you fell asleep on my shoulder and i did not move for an hour." },
-      { top: "thing i'm grateful for", big: "you listen to me yap", bottom: "even about stuff you don't care about. thank you for that." },
-      { kind: "last", big: "25 days.", bottom: "here we go." }
+      "hi. so i made you a room.",
+      "it's not the one i wish i could be in with you, but it's the closest i could get.",
+      "there's a present under the tree. a new one shows up every morning at 6, all the way to christmas. you have to open them yourself.",
+      "the picture on the wall is blank right now. it fills in a little every time you open a present. i'm not telling you what it is.",
+      "a few other things in here do stuff. poke around.",
+      "that's day 1. go put a song on and leave this open for a bit.",
+      "then text me what you picked."
     ]
   }
 ];
