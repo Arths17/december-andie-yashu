@@ -36,10 +36,13 @@ var DAYS = [
   },
   {
     day: 3,
-    type: "text",
-    title: "wear my hoodie",
+    type: "capsule",
+    title: "time capsule",
     body: [
-      "don't forget to wear my hoodie today. it's dec 3rd."
-    ]
+      "don't forget to wear my hoodie today. it's dec 3rd.",
+      "this one's for december 25th. you write it now, seal it, and it stays shut until then.",
+      "where do you think we'll be next december? write it to yourself, or to me. anything counts."
+    ],
+    hint: "next december, i think we'll be..."
   }
 ];
