@@ -591,7 +591,10 @@ function capsuleCard(e) {
   else if (cap) sealedView(cap, false);
   else {
     paper.append(el("h2", "", e.title || "time capsule"));
-    paras(e.body || []).forEach(function (t) { paper.append(el("p", "", t)); });
+    paras(e.body || []).forEach(function (t) {
+      var hot = t.charAt(0) === "!"; // a leading ! makes the paragraph red
+      paper.append(el("p", hot ? "hot" : "", hot ? t.slice(1) : t));
+    });
     var box = el("textarea", "qin cap");
     box.rows = 4;
     box.maxLength = 600;

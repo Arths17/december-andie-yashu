@@ -611,3 +611,5 @@ dialog.wrapped { width: min(100vw, calc(100dvh * 390 / 844)); max-height: none; 
 .notif .nt { font-family: var(--body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a2433; }
 .notif .nb { font-family: var(--hand); font-weight: 700; font-size: 1.3rem; line-height: 1.05; }
 @media (prefers-reduced-motion: reduce) { .notif { transition: none; } }
+
+.paper p.hot { color: var(--cran); font-weight: 700; }
