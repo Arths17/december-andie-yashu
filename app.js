@@ -783,7 +783,9 @@ function collected(types) {
   return DAYS.filter(function (e) { return types.indexOf(e.type) !== -1 && isOpened(e.day); });
 }
 
-function shelfCard(title, types, emptyText) {
+// a little line at the bottom of each shelf card, a different one each time she taps it
+var shelfTaps = {};
+function shelfCard(title, types, emptyText, notes) {
   var list = collected(types);
   var p = el("div", "paper");
   p.append(el("h2", "", title));
@@ -797,18 +799,42 @@ function shelfCard(title, types, emptyText) {
       p.append(b);
     });
   }
+  if (notes && notes.length) {
+    var i = shelfTaps[title] || 0;
+    shelfTaps[title] = i + 1;
+    var n = el("p", "", notes[i % notes.length]);
+    n.style.marginTop = "0.8em";
+    n.style.fontWeight = "700";
+    n.style.color = "#8a2433";
+    p.append(n);
+  }
   openCard("", [p]);
+  fitPaper(p);
 }
 
 // the empty text is the "nothing yet" note. EDIT whenever
 $("#record").addEventListener("click", function () {
-  shelfCard("record player", ["song"], "nothing on the turntable yet. the songs show up here as the days go. patience.");
+  shelfCard("record player", ["song"], "nothing on the turntable yet. the songs show up here as the days go. patience.", [
+    "i've been playing these on repeat. don't judge.",
+    "turn it up. the neighbors can deal.",
+    "if you sing along i'll never tell."
+  ]);
 });
 $("#stockings").addEventListener("click", function () {
-  shelfCard("stockings", ["coupon"], "empty for now. i'm still stuffing them.");
+  shelfCard("stockings", ["coupon"], "empty for now. i'm still stuffing them.", [
+    "there's presents in here. i'm not saying which.",
+    "no peeking. they're still wrapping themselves.",
+    "there's more in here than it looks like.",
+    "okay one's a little squishy. that's all i'll say."
+  ]);
 });
 $("#phone").addEventListener("click", function () {
-  shelfCard("the phone", ["dothis", "audio"], "no messages yet. i'll put stuff on here for us to do. patience.");
+  shelfCard("the phone", ["dothis", "audio"], "no messages yet. i'll put stuff on here for us to do. patience.", [
+    "don't forget to text your boyfriend.",
+    "text me. i'm bored. (i'm not bored, i just want you to text me.)",
+    "you haven't texted me in like ten minutes. just saying.",
+    "battery low? i'll wait. text me when it's charged."
+  ]);
 });
 // ---------- easter eggs ----------
 // tap counts only last for this visit. EDIT the lines whenever
