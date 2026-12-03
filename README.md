@@ -13,6 +13,8 @@ types: text, song, photo, coupon, dothis, wrapped, audio, finale (day 25 only).
 - coupon: `title` is what it's good for
 - dothis: `body` is the prompt
 - audio: `media` = voice note, `.m4a` or `.mp3` only. iphone voice memos are fine, `.webm` / `.ogg` won't play on safari
+- ask: `questions` = `[{ q, options: [...] }]` or `{ q, text: true }`. she taps, then a button opens a text to me with her answers (`SMS_TO` in `config.js`)
+- capsule: she writes a note and seals it with wax. stays shut till day 25, then the finale reads it back. put what i wrote back in `reply` on the day 25 entry
 - finale: `body` is an array of paragraphs for the long letter. don't push this one before the 25th
 
 day 1 is the "open me first" letter. the wrapped slides i had planned for day 1 are saved in `later/` (git-ignored) if i want them for another day.

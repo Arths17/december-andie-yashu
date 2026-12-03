@@ -33,5 +33,15 @@ var DAYS = [
       "now i have a question. what's one thing you want to do together, anything at all? big or tiny, doesn't matter.",
       "and tell me what you'd want to happen on the 25th. i'm asking for a reason."
     ]
+  },
+  {
+    day: 3,
+    type: "capsule",
+    title: "time capsule",
+    body: [
+      "this one's for december 25th. you write it now, seal it, and it stays shut until then.",
+      "where do you think we'll be next december? write it to yourself, or to me. anything counts."
+    ],
+    hint: "next december, i think we'll be..."
   }
 ];

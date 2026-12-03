@@ -548,3 +548,42 @@ dialog.wrapped { width: min(100vw, calc(100dvh * 390 / 844)); max-height: none; 
   border-radius: 0 0 0 12px;
   transform: rotate(18deg);
 }
+
+/* ask present: tap-to-answer */
+.paper.ask .q { margin: 0 0 0.5em; }
+.paper.ask .qt { margin: 0 0 0.15em; }
+.paper.ask .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt {
+  min-height: 40px;
+  padding: 2px 14px 4px;
+  border: 2px solid #2a1a12;
+  border-radius: 4px 9px 5px 8px;
+  background: transparent;
+  color: #2a1a12;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.opt.on { background: #8a2433; border-color: #8a2433; color: #f6e9cf; }
+.qin {
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-bottom: 2px solid #2a1a12;
+  background: rgba(255, 255, 255, 0.25);
+  color: #2a1a12;
+  font: inherit;
+  font-size: 16px; /* under 16px makes iphone zoom in */
+}
+.btn.off { opacity: 0.4; }
+
+/* time capsule */
+.qin.cap { display: block; margin: 6px 0 4px; padding: 8px; border: 2px solid #2a1a12; border-radius: 4px 9px 5px 8px; resize: none; }
+.paper.sealed { text-align: center; }
+.envelope { position: relative; width: 78%; aspect-ratio: 3 / 2; margin: 6px auto 14px; background: #efe0bf; border: 2px solid #2a1a12; box-shadow: 2px 4px 0 rgba(0, 0, 0, 0.35); }
+.envelope .flap { position: absolute; inset: 0 0 auto 0; height: 58%; background: #e2cfa4; clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 2px solid #2a1a12; }
+.envelope .seal { position: absolute; left: 50%; top: 58%; width: 18%; aspect-ratio: 1; margin: -9% 0 0 -9%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d6475e, #8a2433 70%); color: #f6e9cf; display: grid; place-items: center; font-weight: 700; font-size: 1.1em; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+.envelope.fresh .seal { animation: wax 0.6s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes wax { from { transform: scale(2.6); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .envelope.fresh .seal { animation: none; } }

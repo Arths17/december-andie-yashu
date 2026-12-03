@@ -1,6 +1,7 @@
 // stuff i might want to change. after editing this or days.js, bump the ?v= in index.html
 
 var CONFIG = {
+  SMS_TO: "+12144752637", // optional: my number like "+15551234567". blank = she picks me from her contacts
   HER_NAME: "Yashu", // EDIT
   MY_NAME: "Andie",  // EDIT
 

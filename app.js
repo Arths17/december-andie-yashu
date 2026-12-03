@@ -204,6 +204,8 @@ var icons = {
   coupon: '<path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10" stroke-dasharray="2 2"/>',
   dothis: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   wrapped: '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>',
+  ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 9.5c0-2 5-2 5 0 0 1.5-2 1.5-2 3M12 14.5v.1"/>',
+  capsule: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>',
   audio: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   finale: '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'
 };
@@ -356,7 +358,7 @@ function openDay(n) {
     layoutPile();
   }
 
-  var show = { text: textCard, song: songCard, photo: photoCard, coupon: couponCard, dothis: dothisCard, audio: audioCard, wrapped: wrappedCard, finale: finaleCard };
+  var show = { text: textCard, song: songCard, photo: photoCard, coupon: couponCard, dothis: dothisCard, ask: askCard, capsule: capsuleCard, audio: audioCard, wrapped: wrappedCard, finale: finaleCard };
   (show[entry.type] || textCard)(entry);
 }
 
@@ -491,6 +493,125 @@ function dothisCard(e) {
   openCard("", [p]);
 }
 
+// questions she taps through, then one button opens Messages with her answers typed in.
+// e.questions = [{ q: "snow day or beach day", options: ["snow", "beach"] }, { q: "...", text: true }]
+function askCard(e) {
+  var all = load("answers", {});
+  var mine = all[e.day] || {};
+  var p = el("div", "paper ask");
+  p.append(el("h2", "", e.title || "pick one"));
+  paras(e.body || []).forEach(function (t) { p.append(el("p", "", t)); });
+
+  var send = el("a", "btn", "send to " + (CONFIG.MY_NAME || "me").toLowerCase());
+  function message() {
+    var lines = ["day " + e.day + (e.title ? " - " + e.title : "")];
+    e.questions.forEach(function (x, i) { if (mine[i]) lines.push(x.q + ": " + mine[i]); });
+    return lines.join("\n");
+  }
+  function refresh() {
+    var any = Object.keys(mine).length > 0;
+    send.classList.toggle("off", !any);
+    // sms:?&body= works on both iphone and android. SMS_TO is optional, blank lets her pick me from her contacts
+    send.href = any ? "sms:" + (CONFIG.SMS_TO || "") + "?&body=" + encodeURIComponent(message()) : "#";
+  }
+  function store(i, v) {
+    if (v) mine[i] = v; else delete mine[i];
+    all[e.day] = mine;
+    save("answers", all);
+    refresh();
+  }
+
+  e.questions.forEach(function (x, i) {
+    var row = el("div", "q");
+    row.append(el("p", "qt", x.q));
+    if (x.text) {
+      var inp = el("input", "qin");
+      inp.type = "text";
+      inp.value = mine[i] || "";
+      inp.placeholder = x.hint || "type here";
+      inp.maxLength = 200;
+      inp.addEventListener("input", function () { store(i, inp.value.trim()); });
+      row.append(inp);
+    } else {
+      var opts = el("div", "opts");
+      x.options.forEach(function (o) {
+        var b = el("button", "opt", o);
+        b.type = "button";
+        if (mine[i] === o) b.classList.add("on");
+        b.addEventListener("click", function () {
+          var same = mine[i] === o;
+          opts.querySelectorAll(".opt").forEach(function (n) { n.classList.remove("on"); });
+          if (!same) b.classList.add("on");
+          store(i, same ? "" : o);
+        });
+        opts.append(b);
+      });
+      row.append(opts);
+    }
+    p.append(row);
+  });
+
+  send.addEventListener("click", function (ev) { if (send.classList.contains("off")) ev.preventDefault(); });
+  p.append(send);
+  refresh();
+  openCard("", [p]);
+  fitPaper(p);
+}
+
+// a note to open on day 25. she writes it, seals it with wax, and it stays shut until then.
+// the finale reads it back (see finaleCard)
+function capsuleCard(e) {
+  var cap = load("capsule", null);
+  var paper = el("div", "paper capsule");
+
+  function copyBtn(c) {
+    var a = el("a", "btn", "send " + (CONFIG.MY_NAME || "me").toLowerCase() + " a copy");
+    a.href = "sms:" + (CONFIG.SMS_TO || "") + "?&body=" + encodeURIComponent("time capsule\n" + c.text);
+    return a;
+  }
+
+  function sealedView(c, animate) {
+    paper.textContent = "";
+    paper.classList.add("sealed");
+    var env = el("div", "envelope" + (animate ? " fresh" : ""));
+    env.append(el("span", "flap"), el("span", "seal", "A"));
+    paper.append(env);
+    paper.append(el("p", "", animate ? "sealed." : "still sealed."));
+    paper.append(el("p", "", "it opens on day 25. no peeking, not even you."));
+    paper.append(copyBtn(c));
+  }
+
+  function openView(c) {
+    paper.textContent = "";
+    paper.append(el("h2", "", "what you wrote on day " + e.day));
+    c.text.split("\n").forEach(function (t) { if (t) paper.append(el("p", "", t)); });
+  }
+
+  if (cap && today() >= LAST) openView(cap);
+  else if (cap) sealedView(cap, false);
+  else {
+    paper.append(el("h2", "", e.title || "time capsule"));
+    paras(e.body || []).forEach(function (t) { paper.append(el("p", "", t)); });
+    var box = el("textarea", "qin cap");
+    box.rows = 4;
+    box.maxLength = 600;
+    box.placeholder = e.hint || "write it here";
+    var go = el("button", "btn off", "seal it");
+    go.type = "button";
+    box.addEventListener("input", function () { go.classList.toggle("off", !box.value.trim()); });
+    go.addEventListener("click", function () {
+      var text = box.value.trim();
+      if (!text) return;
+      cap = { text: text, at: Date.now() };
+      save("capsule", cap);
+      sealedView(cap, true);
+    });
+    paper.append(box, go);
+  }
+  openCard("", [paper]);
+  fitPaper(paper);
+}
+
 function audioCard(e) {
   var s = el("div", "slip");
   s.append(el("div", "", e.title || "a voice note"));
@@ -515,7 +636,22 @@ function finaleCard(e) {
   p.append(el("h2", "", e.title || "one more thing"));
   var sig = el("p", "sig", CONFIG.MY_NAME);
   sig.style.opacity = 0;
-  openCard("", [big, p]);
+  var nodes = [big, p];
+  var cap = load("capsule", null);
+  if (cap) {
+    var q = el("div", "paper capsule");
+    q.style.marginTop = "22px";
+    q.append(el("h2", "", "the time capsule"));
+    q.append(el("p", "", "you wrote this on day 3:"));
+    cap.text.split("\n").forEach(function (t) { if (t) q.append(el("p", "", t)); });
+    // e.reply = what i wrote back, add it to the day 25 entry
+    if (e.reply) {
+      q.append(el("p", "", "and here's what i think:"));
+      paras(e.reply).forEach(function (t) { q.append(el("p", "", t)); });
+    }
+    nodes.push(q);
+  }
+  openCard("", nodes);
   typeInto(p, paras(e.body), function () { p.append(sig); sig.style.opacity = 1; });
 }
 
@@ -674,13 +810,57 @@ $("#stockings").addEventListener("click", function () {
 $("#phone").addEventListener("click", function () {
   shelfCard("the phone", ["dothis", "audio"], "no messages yet. i'll put stuff on here for us to do. patience.");
 });
+// ---------- easter eggs ----------
+// tap counts only last for this visit. EDIT the lines whenever
+var fireTaps = 0;
+var fireLines = {
+  1: "i put another log on. you're welcome.",
+  4: "okay that's plenty of logs.",
+  8: "the fire is fine. stop poking it.",
+  12: "you're going to burn the whole room down.",
+  16: "i'm not adding more. the pile's gone.",
+  20: "five more and i'll tell you something.",
+  25: null
+};
 $("#fire").addEventListener("click", function () {
   react();
-  toast("i put another log on. you're welcome.");
+  fireTaps++;
+  if (fireTaps === 25) {
+    var p = el("div", "paper");
+    p.append(el("h2", "", "you found one"));
+    ["25 taps on the fire. who does that.", "okay you earned it: a hug, redeemable whenever. no expiry.", "(there are more hidden things in here.)"].forEach(function (t) { p.append(el("p", "", t)); });
+    openCard("", [p]);
+    fitPaper(p);
+    return;
+  }
+  var keys = Object.keys(fireLines).map(Number).filter(function (k) { return k <= fireTaps && fireLines[k]; });
+  if (keys.length) toast(fireLines[Math.max.apply(null, keys)]);
 });
+
+var mugTaps = 0;
+var mugLines = [
+  "i made yours too sweet again. sorry.",
+  "yours has extra marshmallows. don't tell anyone.",
+  "mine's already cold. i got distracted looking at you.",
+  "okay fine, i'll drink yours.",
+  "two mugs, one couch. that's the whole plan."
+];
 $("#mugs").addEventListener("click", function () {
-  toast("i made yours too sweet again. sorry.");
+  toast(mugLines[mugTaps % mugLines.length]);
+  mugTaps++;
 });
+
+// the stage is dark-ish at night, so say something if she's up late
+(function () {
+  var h = new Date(nowMs()).getHours();
+  if (!testMode && h >= 0 && h < 5) setTimeout(function () { toast("why are you up. go to sleep. (i'm up too.)"); }, 2500);
+})();
+
+// on the real dec 25th the whole room says so
+(function () {
+  var d = new Date(nowMs());
+  if (!testMode && d.getMonth() === 11 && d.getDate() === 25) setTimeout(function () { toast("merry christmas, yashu."); }, 2500);
+})();
 
 // ---------- window + frame cards ----------
 $("#window").addEventListener("click", showCountdown);
