@@ -587,3 +587,27 @@ dialog.wrapped { width: min(100vw, calc(100dvh * 390 / 844)); max-height: none; 
 .envelope.fresh .seal { animation: wax 0.6s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes wax { from { transform: scale(2.6); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .envelope.fresh .seal { animation: none; } }
+
+/* phone-style notification */
+.notif {
+  position: absolute;
+  z-index: 30;
+  left: 10px; right: 10px;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(245, 233, 211, 0.96);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transform: translateY(-140%);
+  transition: transform 0.45s cubic-bezier(.2, .9, .3, 1.1);
+  cursor: pointer;
+}
+.notif.in { transform: none; }
+.notif .nt { font-family: var(--body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8a2433; }
+.notif .nb { font-family: var(--hand); font-weight: 700; font-size: 1.3rem; line-height: 1.05; }
+@media (prefers-reduced-motion: reduce) { .notif { transition: none; } }

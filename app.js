@@ -31,7 +31,7 @@ function load(k, def) {
 // ?reset wipes everything, then cleans the url
 if (qs.has("reset")) {
   ["adv26:", "adv26:test:"].forEach(function (p) {
-    ["opened", "entered", "redeemed", "done"].forEach(function (k) {
+    ["opened", "entered", "redeemed", "done", "hint", "answers", "capsule"].forEach(function (k) {
       try { localStorage.removeItem(p + k); } catch (e) {}
     });
   });
@@ -822,10 +822,12 @@ $("#record").addEventListener("click", function () {
 });
 $("#stockings").addEventListener("click", function () {
   shelfCard("stockings", ["coupon"], "empty for now. i'm still stuffing them.", [
+    "are you trying to look before christmas? naughty girl.",
+    "bad girl. put it back. you're on the naughty list now.",
     "there's presents in here. i'm not saying which.",
-    "no peeking. they're still wrapping themselves.",
-    "there's more in here than it looks like.",
-    "okay one's a little squishy. that's all i'll say."
+    "i can see you shaking them. not yet.",
+    "okay one's a little squishy. that's all i'll say.",
+    "santa's watching. so am i."
   ]);
 });
 $("#phone").addEventListener("click", function () {
@@ -920,6 +922,23 @@ $("#frame").addEventListener("click", function () {
   drawGrid(grid, revealedTiles());
 });
 
+// ---------- a phone-style notification at the top, once, the first time she's in ----------
+function banner(title, text) {
+  var b = el("button", "notif");
+  b.type = "button";
+  b.append(el("span", "nt", title), el("span", "nb", text));
+  $("#stage").append(b);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add("in"); }); });
+  function out() { b.classList.remove("in"); setTimeout(function () { b.remove(); }, 500); }
+  b.addEventListener("click", out);
+  setTimeout(out, 7000);
+}
+function showHint() {
+  if (load("hint", false)) return;
+  save("hint", true);
+  banner(CONFIG.MY_NAME.toLowerCase(), "there's more things to press around the room now. last time there wasn't anything. there could be now.");
+}
+
 // ---------- landing ----------
 // while the landing is up, keyboard users shouldn't be able to tab into the room behind it
 function lockRoom(on) {
@@ -930,6 +949,7 @@ function lockRoom(on) {
 
 function enter() {
   $("#landing").classList.add("gone");
+  setTimeout(showHint, 900);
   save("entered", true);
   lockRoom(false);
   setTimeout(function () { $("#landing").hidden = true; }, 700);
@@ -937,6 +957,7 @@ function enter() {
 $("#enter").addEventListener("click", enter);
 if (load("entered", false)) {
   $("#landing").hidden = true;
+  setTimeout(showHint, 1200);
 } else {
   lockRoom(true);
 }
