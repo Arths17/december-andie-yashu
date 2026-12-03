@@ -21,7 +21,7 @@ var CONFIG = {
 
   // which piece of the picture each day shows. day 1 = first number, day 24 = last.
   // pieces are numbered 0-23 left to right, top to bottom (0 top left, 5 top right, 18 bottom left).
-  // for the current photo: shirt / couch / hair first, faces last (1 3 7 8 9 13 are the faces)
+  // for the current photo: wall / body / hair first, faces last (6 7 8 9 12 13 14 15 are the faces)
   // if you swap the photo, look at it again and redo this
-  TILE_ORDER: [18, 5, 21, 12, 23, 4, 16, 20, 0, 22, 11, 17, 15, 6, 19, 10, 14, 2, 13, 1, 3, 7, 9, 8]
+  TILE_ORDER: [5, 4, 11, 10, 17, 16, 23, 22, 21, 20, 19, 18, 3, 2, 1, 0, 12, 13, 14, 15, 6, 7, 8, 9]
 };
