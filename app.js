@@ -593,7 +593,7 @@ function capsuleCard(e) {
     paper.append(el("h2", "", e.title || "time capsule"));
     paras(e.body || []).forEach(function (t) {
       var hot = t.charAt(0) === "!"; // a leading ! makes the paragraph red
-      paper.append(el("p", hot ? "hot" : "", hot ? t.slice(1) : t));
+      paper.append(el("p", hot ? "redline" : "", hot ? t.slice(1) : t));
     });
     var box = el("textarea", "qin cap");
     box.rows = 4;
