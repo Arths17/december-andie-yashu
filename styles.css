@@ -613,3 +613,10 @@ dialog.wrapped { width: min(100vw, calc(100dvh * 390 / 844)); max-height: none; 
 @media (prefers-reduced-motion: reduce) { .notif { transition: none; } }
 
 .paper p.redline { color: var(--cran); font-weight: 700; }
+
+/* capsule magic: the envelope hovers and glows, sparkles pop out of the wax */
+.paper.sealed .envelope { animation: hover 4s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255, 210, 122, 0.55)); }
+@keyframes hover { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+.envelope .spark { position: absolute; left: 50%; top: 58%; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #ffd27a; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: spark var(--d, 0.8s) ease-out both; }
+@keyframes spark { 0% { opacity: 1; transform: translate(0, 0) scale(0.3); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .paper.sealed .envelope { animation: none; } }

@@ -558,6 +558,20 @@ function askCard(e) {
   fitPaper(p);
 }
 
+// quietly sends her sealed note to CONFIG.CAPSULE_ENDPOINT (a form service that emails me).
+// retries on every visit until it goes through. skipped in ?day= test mode.
+function deliverCapsule() {
+  var c = load("capsule", null);
+  if (!c || c.sent || testMode || !CONFIG.CAPSULE_ENDPOINT || !window.fetch) return;
+  fetch(CONFIG.CAPSULE_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ subject: "time capsule from " + (CONFIG.HER_NAME || "her"), note: c.text, written: new Date(c.at).toString() })
+  }).then(function (r) {
+    if (r.ok) { c.sent = true; save("capsule", c); }
+  }).catch(function () {});
+}
+
 // a note to open on day 25. she writes it, seals it with wax, and it stays shut until then.
 // the finale reads it back (see finaleCard)
 function capsuleCard(e) {
@@ -576,7 +590,20 @@ function capsuleCard(e) {
     var env = el("div", "envelope" + (animate ? " fresh" : ""));
     env.append(el("span", "flap"), el("span", "seal", "A"));
     paper.append(env);
-    paper.append(el("p", "", animate ? "sealed." : "still sealed."));
+    if (animate && !calm) {
+      // gold sparkles pop out of the wax
+      for (var i = 0; i < 16; i++) {
+        var sp = el("i", "spark");
+        var ang = (i / 16) * Math.PI * 2 + wobble(i, 31);
+        var dist = 40 + wobble(i, 32) * 55;
+        sp.style.setProperty("--x", (Math.cos(ang) * dist).toFixed(0) + "px");
+        sp.style.setProperty("--y", (Math.sin(ang) * dist).toFixed(0) + "px");
+        sp.style.setProperty("--d", (0.55 + wobble(i, 33) * 0.5).toFixed(2) + "s");
+        sp.style.animationDelay = (0.45 + wobble(i, 34) * 0.15).toFixed(2) + "s";
+        env.append(sp);
+      }
+    }
+    paper.append(el("p", "", animate ? "sealed. it's yours till the 25th." : "still sealed. it knows what you wrote."));
     paper.append(el("p", "", "it opens on day 25. no peeking, not even you."));
     paper.append(copyBtn(c));
   }
@@ -607,6 +634,7 @@ function capsuleCard(e) {
       if (!text) return;
       cap = { text: text, at: Date.now() };
       save("capsule", cap);
+      deliverCapsule();
       sealedView(cap, true);
     });
     paper.append(box, go);
@@ -614,6 +642,8 @@ function capsuleCard(e) {
   openCard("", [paper]);
   fitPaper(paper);
 }
+
+deliverCapsule();
 
 function audioCard(e) {
   var s = el("div", "slip");

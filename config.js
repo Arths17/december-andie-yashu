@@ -2,6 +2,9 @@
 
 var CONFIG = {
   SMS_TO: "+12144752637", // optional: my number like "+15551234567". blank = she picks me from her contacts
+  // formspree (or similar) url that emails me her time capsule note when she seals it, e.g. "https://formspree.io/f/xxxxxxxx"
+  // blank = only the "send a copy" text button works
+  CAPSULE_ENDPOINT: "https://formspree.io/f/xyejgdjb",
   HER_NAME: "Yashu", // EDIT
   MY_NAME: "Andie",  // EDIT
 
