@@ -44,5 +44,12 @@ var DAYS = [
       "where do you think we'll be next december? write it to yourself, or to me. anything counts."
     ],
     hint: "next december, i think we'll be..."
+  },
+  {
+    day: 4,
+    type: "photo",
+    title: "day 4",
+    media: "images/day4.jpg",
+    body: "this is the face you make when i'm around. i noticed."
   }
 ];
