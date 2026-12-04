@@ -649,6 +649,14 @@ function capsuleCard(e) {
   if (!isSeal && cap && today() >= LAST) openView(cap);
   else if (cap) sealedView(cap, false);
   else {
+    if (isSeal && e.media) {
+      // a photo on top of the question, with the same hearts as a photo day
+      var pic = new Image();
+      pic.src = e.media;
+      pic.alt = "";
+      pic.className = "sealpic";
+      paper.append(pic);
+    }
     paper.append(el("h2", "", e.title || "time capsule"));
     if (isSeal && e.question) paper.append(el("p", "qt", e.question));
     paras(e.body || []).forEach(function (t) {
@@ -674,6 +682,7 @@ function capsuleCard(e) {
   }
   openCard("", [paper]);
   fitPaper(paper);
+  if (isSeal && e.hearts && !cap && !calm) floatHearts(paper);
 }
 
 deliverCapsule();

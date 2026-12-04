@@ -47,10 +47,12 @@ var DAYS = [
   },
   {
     day: 4,
-    type: "photo",
-    title: "day 4",
+    type: "seal",
+    title: "this is your face when i'm around",
     media: "images/day4.jpg",
     hearts: true,
-    body: "this is the face you make when i'm around. i noticed."
+    question: "what's one thing you want to do together?",
+    body: ["i noticed. now answer me, and seal it so only i see."],
+    hint: "big or tiny, anything at all"
   }
 ];
