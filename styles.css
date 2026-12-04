@@ -620,3 +620,7 @@ dialog.wrapped { width: min(100vw, calc(100dvh * 390 / 844)); max-height: none; 
 .envelope .spark { position: absolute; left: 50%; top: 58%; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #ffd27a; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: spark var(--d, 0.8s) ease-out both; }
 @keyframes spark { 0% { opacity: 1; transform: translate(0, 0) scale(0.3); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .paper.sealed .envelope { animation: none; } }
+
+/* hearts that float up off a photo card */
+.polaroid .heart { position: absolute; bottom: 4%; font-style: normal; line-height: 1; opacity: 0; pointer-events: none; animation: heartup var(--dur, 3s) ease-out both; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15); }
+@keyframes heartup { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx, 0), -75dvh) scale(1.2); } }

@@ -31,7 +31,7 @@ function load(k, def) {
 // ?reset wipes everything, then cleans the url
 if (qs.has("reset")) {
   ["adv26:", "adv26:test:"].forEach(function (p) {
-    ["opened", "entered", "redeemed", "done", "hint", "answers", "capsule"].forEach(function (k) {
+    ["opened", "entered", "redeemed", "done", "hint", "answers", "capsule"].concat(DAYS.filter(function (d) { return d.type === "seal"; }).map(function (d) { return "seal" + d.day; })).forEach(function (k) {
       try { localStorage.removeItem(p + k); } catch (e) {}
     });
   });
@@ -206,6 +206,7 @@ var icons = {
   wrapped: '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>',
   ask: '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 9.5c0-2 5-2 5 0 0 1.5-2 1.5-2 3M12 14.5v.1"/>',
   capsule: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>',
+  seal: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>',
   audio: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   finale: '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>'
 };
@@ -358,7 +359,7 @@ function openDay(n) {
     layoutPile();
   }
 
-  var show = { text: textCard, song: songCard, photo: photoCard, coupon: couponCard, dothis: dothisCard, ask: askCard, capsule: capsuleCard, audio: audioCard, wrapped: wrappedCard, finale: finaleCard };
+  var show = { text: textCard, song: songCard, photo: photoCard, coupon: couponCard, dothis: dothisCard, ask: askCard, capsule: capsuleCard, seal: capsuleCard, audio: audioCard, wrapped: wrappedCard, finale: finaleCard };
   (show[entry.type] || textCard)(entry);
 }
 
@@ -467,6 +468,23 @@ function photoCard(e) {
   cap.textContent = paras(e.body).join(" ");
   f.append(cap);
   openCard("", [f]);
+  if (e.hearts && !calm) floatHearts(f);
+}
+
+// tiny hearts drift up off the bottom of the card, once
+function floatHearts(f) {
+  f.style.position = "relative";
+  var tints = ["#ff8fa3", "#ff5d7a", "#ffb3c1", "#ff7096"];
+  for (var i = 0; i < 18; i++) {
+    var h = el("i", "heart", "\u2665");
+    h.style.left = (6 + wobble(i, 41) * 88).toFixed(0) + "%";
+    h.style.fontSize = (11 + wobble(i, 42) * 14).toFixed(0) + "px";
+    h.style.color = tints[i % tints.length];
+    h.style.setProperty("--dx", ((wobble(i, 43) - 0.5) * 60).toFixed(0) + "px");
+    h.style.setProperty("--dur", (2.6 + wobble(i, 44) * 1.6).toFixed(2) + "s");
+    h.style.animationDelay = (0.25 + i * 0.14 + wobble(i, 45) * 0.2).toFixed(2) + "s";
+    f.append(h);
+  }
 }
 
 function couponCard(e) {
@@ -558,29 +576,39 @@ function askCard(e) {
   fitPaper(p);
 }
 
-// quietly sends her sealed note to CONFIG.CAPSULE_ENDPOINT (a form service that emails me).
-// retries on every visit until it goes through. skipped in ?day= test mode.
-function deliverCapsule() {
-  var c = load("capsule", null);
+// quietly sends her sealed notes to CONFIG.CAPSULE_ENDPOINT (a form service that emails me).
+// the time capsule is stored as "capsule", a "seal" day as "seal<day>". each retries on every
+// visit until it goes through. skipped in ?day= test mode.
+function deliverNote(key, subject, question) {
+  var c = load(key, null);
   if (!c || c.sent || testMode || !CONFIG.CAPSULE_ENDPOINT || !window.fetch) return;
   fetch(CONFIG.CAPSULE_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({ subject: "time capsule from " + (CONFIG.HER_NAME || "her"), note: c.text, written: new Date(c.at).toString() })
+    body: JSON.stringify({ subject: subject + " from " + (CONFIG.HER_NAME || "her"), question: question || "", note: c.text, written: new Date(c.at).toString() })
   }).then(function (r) {
-    if (r.ok) { c.sent = true; save("capsule", c); }
+    if (r.ok) { c.sent = true; save(key, c); }
   }).catch(function () {});
+}
+
+function deliverCapsule() {
+  deliverNote("capsule", "time capsule");
+  DAYS.forEach(function (d) {
+    if (d.type === "seal") deliverNote("seal" + d.day, "day " + d.day + " sealed answer", d.question);
+  });
 }
 
 // a note to open on day 25. she writes it, seals it with wax, and it stays shut until then.
 // the finale reads it back (see finaleCard)
 function capsuleCard(e) {
-  var cap = load("capsule", null);
+  var isSeal = e.type === "seal"; // a sealed answer to one question, not read back on day 25
+  var key = isSeal ? "seal" + e.day : "capsule";
+  var cap = load(key, null);
   var paper = el("div", "paper capsule");
 
   function copyBtn(c) {
     var a = el("a", "btn", "send " + (CONFIG.MY_NAME || "me").toLowerCase() + " a copy");
-    a.href = "sms:" + (CONFIG.SMS_TO || "") + "?&body=" + encodeURIComponent("time capsule\n" + c.text);
+    a.href = "sms:" + (CONFIG.SMS_TO || "") + "?&body=" + encodeURIComponent((isSeal ? "day " + e.day : "time capsule") + "\n" + c.text);
     return a;
   }
 
@@ -603,8 +631,12 @@ function capsuleCard(e) {
         env.append(sp);
       }
     }
-    paper.append(el("p", "", animate ? "sealed. it's yours till the 25th." : "still sealed. it knows what you wrote."));
-    paper.append(el("p", "", "it opens on day 25. no peeking, not even you."));
+    if (isSeal) {
+      paper.append(el("p", "", animate ? "sealed. it's on its way to me." : "sealed. i've got it."));
+    } else {
+      paper.append(el("p", "", animate ? "sealed. it's yours till the 25th." : "still sealed. it knows what you wrote."));
+      paper.append(el("p", "", "it opens on day 25. no peeking, not even you."));
+    }
     paper.append(copyBtn(c));
   }
 
@@ -614,10 +646,11 @@ function capsuleCard(e) {
     c.text.split("\n").forEach(function (t) { if (t) paper.append(el("p", "", t)); });
   }
 
-  if (cap && today() >= LAST) openView(cap);
+  if (!isSeal && cap && today() >= LAST) openView(cap);
   else if (cap) sealedView(cap, false);
   else {
     paper.append(el("h2", "", e.title || "time capsule"));
+    if (isSeal && e.question) paper.append(el("p", "qt", e.question));
     paras(e.body || []).forEach(function (t) {
       var hot = t.charAt(0) === "!"; // a leading ! makes the paragraph red
       paper.append(el("p", hot ? "redline" : "", hot ? t.slice(1) : t));
@@ -633,7 +666,7 @@ function capsuleCard(e) {
       var text = box.value.trim();
       if (!text) return;
       cap = { text: text, at: Date.now() };
-      save("capsule", cap);
+      save(key, cap);
       deliverCapsule();
       sealedView(cap, true);
     });

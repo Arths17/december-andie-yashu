@@ -50,6 +50,7 @@ var DAYS = [
     type: "photo",
     title: "day 4",
     media: "images/day4.jpg",
+    hearts: true,
     body: "this is the face you make when i'm around. i noticed."
   }
 ];
