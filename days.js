@@ -54,5 +54,25 @@ var DAYS = [
     question: "what's one thing you want to do together?",
     body: ["i noticed. now answer me, and seal it so only i see."],
     hint: "big or tiny, anything at all"
-  }
+  },
+  {"day": 5, "type": "text", "title": "hi pretty", "body": "no big reason for this one. i just like that you're mine."},
+  {"day": 6, "type": "coupon", "title": "one long hug", "body": "no time limit. you decide when it's over."},
+  {"day": 7, "type": "dothis", "title": "your turn", "body": "send me a picture of whatever you're looking at right now."},
+  {"day": 8, "type": "text", "title": "hoco", "body": "my favorite moment was during hoco. i still think about it."},
+  {"day": 9, "type": "coupon", "title": "my hoodie, again", "body": "you can borrow it. we both know what borrow means."},
+  {"day": 10, "type": "dothis", "title": "one song", "body": "send me a song that makes you think of us."},
+  {"day": 11, "type": "text", "title": "reminder", "body": "you're really pretty. that's it. that's the present."},
+  {"day": 12, "type": "coupon", "title": "movie night", "body": "you pick the movie. i won't complain, even if it's bad."},
+  {"day": 13, "type": "text", "title": "halfway", "body": "you've opened a lot of these. i hope each one made you smile a little."},
+  {"day": 14, "type": "dothis", "title": "tell me", "body": "what's one thing that made you happy this week?"},
+  {"day": 15, "type": "coupon", "title": "snack run", "body": "name the snack. i'll get it."},
+  {"day": 16, "type": "text", "title": "things i like", "body": "your face. your laugh. that you're the one opening this."},
+  {"day": 17, "type": "dothis", "title": "hoco, your side", "body": "what do you remember most from hoco? text me."},
+  {"day": 18, "type": "coupon", "title": "one date, your pick", "body": "anywhere you want to go. you plan it or i will."},
+  {"day": 19, "type": "text", "title": "in case today was bad", "body": "i'm on your side. come tell me about it."},
+  {"day": 20, "type": "dothis", "title": "mirror", "body": "say one nice thing about yourself. then text it to me so i can agree."},
+  {"day": 21, "type": "coupon", "title": "win one argument", "body": "any argument. use it wisely."},
+  {"day": 22, "type": "text", "title": "almost", "body": "three more days. i like making you wait a little."},
+  {"day": 23, "type": "text", "title": "since july 30", "body": "i'm really glad it's you."},
+  {"day": 24, "type": "text", "title": "christmas eve", "body": "go to sleep soon. there's one more waiting for you in the morning."}
 ];
