@@ -72,7 +72,7 @@ var DAYS = [
   {"day": 19, "type": "text", "title": "in case today was bad", "body": "go tap the mugs. then come tell me about it, i'm on your side."},
   {"day": 20, "type": "ask", "title": "your turn to tell me", "body": ["i told you mine."], "questions": [{"q": "your favorite moment from hoco", "text": true}, {"q": "one thing you like about you", "text": true}]},
   {"day": 21, "type": "coupon", "title": "win one argument", "body": "any argument. use it wisely."},
-  {"day": 22, "type": "text", "title": "almost", "body": "three more days. i know you've been shaking the stockings."},
+  {"day": 22, "type": "text", "title": "almost", "body": "almost christmas. i know you've been shaking the stockings."},
   {"day": 23, "type": "text", "title": "since july 30", "body": "of everything since july 30, i'm really glad it's you.", "typing": true},
   {"day": 24, "type": "text", "title": "christmas eve", "body": "go to sleep, yashu. there's one more waiting for you in the morning.", "typing": true}
 ];
