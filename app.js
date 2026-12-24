@@ -320,7 +320,8 @@ card.addEventListener("close", function () {
   }
 });
 // tap outside the card closes it
-card.addEventListener("click", function (e) { if (e.target === card) closeCard(); });
+var openedAt = 0; // so fast tapping (the fire) can't close a card the instant it opens
+card.addEventListener("click", function (e) { if (e.target === card && Date.now() - openedAt > 1200) closeCard(); });
 
 function openCard(cls, nodes) {
   card.className = cls || "";
@@ -923,12 +924,17 @@ var fireLines = {
   12: "you're going to burn the whole room down.",
   16: "i'm not adding more. the pile's gone.",
   20: "five more and i'll tell you something.",
-  25: null
+  21: "four more.",
+  22: "three more.",
+  23: "two more.",
+  24: "one more."
 };
 $("#fire").addEventListener("click", function () {
   react();
   fireTaps++;
-  if (fireTaps === 25) {
+  if (fireTaps >= 25) {
+    fireTaps = 0;
+    openedAt = Date.now();
     var p = el("div", "paper");
     p.append(el("h2", "", "you found one"));
     ["25 taps on the fire. who does that.", "okay you earned it: a hug, redeemable whenever. no expiry.", "(there are more hidden things in here.)"].forEach(function (t) { p.append(el("p", "", t)); });
